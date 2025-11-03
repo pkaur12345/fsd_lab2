@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Elements */
+        .background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-icon {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 3rem;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .icon-1 { top: 10%; left: 10%; animation-delay: 0s; font-size: 4rem; }
+        .icon-2 { top: 20%; right: 15%; animation-delay: 2s; font-size: 3.5rem; }
+        .icon-3 { bottom: 15%; left: 8%; animation-delay: 4s; font-size: 5rem; }
+        .icon-4 { bottom: 25%; right: 10%; animation-delay: 6s; font-size: 3rem; }
+        .icon-5 { top: 50%; left: 5%; animation-delay: 3s; font-size: 4.5rem; }
+        .icon-6 { top: 60%; right: 8%; animation-delay: 5s; font-size: 3.8rem; }
+        .icon-7 { top: 35%; right: 25%; animation-delay: 7s; font-size: 4rem; }
+        .icon-8 { bottom: 40%; left: 20%; animation-delay: 1s; font-size: 3.2rem; }
+
+        .registration-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.error,
+        textarea.error {
+            border-color: #e74c3c;
+        }
+
+        input.success,
+        textarea.success {
+            border-color: #27ae60;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .password-requirements {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 12px 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .password-requirements ul {
+            margin: 8px 0 0 20px;
+        }
+
+        .password-requirements li {
+            margin: 4px 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .registration-container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .floating-icon {
+                font-size: 2.5rem !important;
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .registration-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="background-elements">
+        <div class="floating-icon icon-1">📚</div>
+        <div class="floating-icon icon-2">✏️</div>
+        <div class="floating-icon icon-3">🎓</div>
+        <div class="floating-icon icon-4">📝</div>
+        <div class="floating-icon icon-5">🎒</div>
+        <div class="floating-icon icon-6">📖</div>
+        <div class="floating-icon icon-7">🖊️</div>
+        <div class="floating-icon icon-8">🏫</div>
+    </div>
+
+    <div class="registration-container">
+        <div class="header">
+            <div class="header-icon">🎓</div>
+            <h1>Student Registration</h1>
+            <p class="subtitle">Join our academic community today</p>
+        </div>
+        
+        <form id="registrationForm" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name">
+                    <span class="error-message" id="nameError"></span>
+                    <span class="success-message" id="nameSuccess">✓ Valid name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age <span class="required">*</span></label>
+                    <input type="number" id="age" name="age" placeholder="Enter your age" min="5" max="100">
+                    <span class="error-message" id="ageError"></span>
+                    <span class="success-message" id="ageSuccess">✓ Valid age</span>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Address <span class="required">*</span></label>
+                <textarea id="address" name="address" placeholder="Enter your complete address"></textarea>
+                <span class="error-message" id="addressError"></span>
+                <span class="success-message" id="addressSuccess">✓ Valid address</span>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username <span class="required">*</span></label>
+                <input type="text" id="username" name="username" placeholder="Choose a username">
+                <span class="error-message" id="usernameError"></span>
+                <span class="success-message" id="usernameSuccess">✓ Valid username</span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="example@abc.com">
+                <span class="error-message" id="emailError"></span>
+                <span class="success-message" id="emailSuccess">✓ Valid email</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Your Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit number">
+                    <span class="error-message" id="phoneError"></span>
+                    <span class="success-message" id="phoneSuccess">✓ Valid phone</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="parentPhone">Parent's Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="parentPhone" name="parentPhone" placeholder="10-digit number">
+                    <span class="error-message" id="parentPhoneError"></span>
+                    <span class="success-message" id="parentPhoneSuccess">✓ Valid phone</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="Create password">
+                    <span class="error-message" id="passwordError"></span>
+                    <span class="success-message" id="passwordSuccess">✓ Strong password</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password">
+                    <span class="error-message" id="confirmPasswordError"></span>
+                    <span class="success-message" id="confirmPasswordSuccess">✓ Match</span>
+                </div>
+            </div>
+
+            <div class="password-requirements">
+                <strong>Password Requirements:</strong>
+                <ul>
+                    <li>At least 7 characters long</li>
+                    <li>One capital letter (A-Z)</li>
+                    <li>One digit (0-9)</li>
+                    <li>One special character (&, $, #, @)</li>
+                </ul>
+            </div>
+
+            <button type="submit" class="submit-btn">📝 Register Now</button>
+        </form>
+    </div>
+
+    <script>
+        // Get form and input elements
+        const form = document.getElementById('registrationForm');
+        const name = document.getElementById('name');
+        const age = document.getElementById('age');
+        const address = document.getElementById('address');
+        const username = document.getElementById('username');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const parentPhone = document.getElementById('parentPhone');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+
+        // Validation functions
+        function validateName() {
+            const value = name.value.trim();
+            const errorMsg = document.getElementById('nameError');
+            const successMsg = document.getElementById('nameSuccess');
+
+            if (value === '') {
+                showError(name, errorMsg, 'Name cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            } else if (value.length < 2) {
+                showError(name, errorMsg, 'Name must be at least 2 characters');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(name, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        function validateAge() {
+            const value = age.value.trim();
+            const errorMsg = document.getElementById('ageError');
+            const successMsg = document.getElementById('ageSuccess');
+
+            if (value === '') {
+                showError(age, errorMsg, 'Age cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            } else if (isNaN(value) || value < 5 || value > 100) {
+                showError(age, errorMsg, 'Please enter a valid age between 5 and 100');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(age, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        function validateAddress() {
+            const value = address.value.trim();
+            const errorMsg = document.getElementById('addressError');
+            const successMsg = document.getElementById('addressSuccess');
+
+            if (value === '') {
+                showError(address, errorMsg, 'Address cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            } else if (value.length < 10) {
+                showError(address, errorMsg, 'Please enter a complete address (at least 10 characters)');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(address, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        function validateUsername() {
+            const value = username.value.trim();
+            const errorMsg = document.getElementById('usernameError');
+            const successMsg = document.getElementById('usernameSuccess');
+
+            if (value === '') {
+                showError(username, errorMsg, 'Username cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            } else if (value.length < 3) {
+                showError(username, errorMsg, 'Username must be at least 3 characters');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(username, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const value = email.value.trim();
+            const errorMsg = document.getElementById('emailError');
+            const successMsg = document.getElementById('emailSuccess');
+
+            const emailRegex = /^[a-zA-Z]+[a-zA-Z0-9]*@[a-zA-Z]{3}\.[a-zA-Z]{2,3}$/;
+
+            if (value === '') {
+                showError(email, errorMsg, 'Email cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            } else if (!emailRegex.test(value)) {
+                showError(email, errorMsg, 'Invalid email format (e.g., name@abc.com)');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(email, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        function validatePhone() {
+            const value = phone.value.trim();
+            const errorMsg = document.getElementById('phoneError');
+            const successMsg = document.getElementById('phoneSuccess');
+
+            const phoneRegex = /^[0-9]{10}$/;
+
+            if (value === '') {
+                showError(phone, errorMsg, 'Phone number cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            } else if (!phoneRegex.test(value)) {
+                showError(phone, errorMsg, 'Phone must be exactly 10 numeric digits');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(phone, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        function validateParentPhone() {
+            const value = parentPhone.value.trim();
+            const errorMsg = document.getElementById('parentPhoneError');
+            const successMsg = document.getElementById('parentPhoneSuccess');
+
+            const phoneRegex = /^[0-9]{10}$/;
+
+            if (value === '') {
+                showError(parentPhone, errorMsg, 'Parent phone cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            } else if (!phoneRegex.test(value)) {
+                showError(parentPhone, errorMsg, 'Phone must be exactly 10 numeric digits');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(parentPhone, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            const value = password.value.trim();
+            const errorMsg = document.getElementById('passwordError');
+            const successMsg = document.getElementById('passwordSuccess');
+
+            if (value === '') {
+                showError(password, errorMsg, 'Password cannot be empty');
+                hideSuccess(successMsg);
+                return false;
+            }
+
+            if (value.length < 7) {
+                showError(password, errorMsg, 'Password must be at least 7 characters');
+                hideSuccess(successMsg);
+                return false;
+            }
+
+            if (!/[A-Z]/.test(value)) {
+                showError(password, errorMsg, 'Must contain at least one capital letter');
+                hideSuccess(successMsg);
+                return false;
+            }
+
+            if (!/[0-9]/.test(value)) {
+                showError(password, errorMsg, 'Must contain at least one digit');
+                hideSuccess(successMsg);
+                return false;
+            }
+
+            if (!/[&$#@]/.test(value)) {
+                showError(password, errorMsg, 'Must contain one special character (&, $, #, @)');
+                hideSuccess(successMsg);
+                return false;
+            }
+
+            showSuccess(password, successMsg);
+            hideError(errorMsg);
+            return true;
+        }
+
+        function validateConfirmPassword() {
+            const value = confirmPassword.value.trim();
+            const passwordValue = password.value.trim();
+            const errorMsg = document.getElementById('confirmPasswordError');
+            const successMsg = document.getElementById('confirmPasswordSuccess');
+
+            if (value === '') {
+                showError(confirmPassword, errorMsg, 'Please confirm your password');
+                hideSuccess(successMsg);
+                return false;
+            } else if (value !== passwordValue) {
+                showError(confirmPassword, errorMsg, 'Passwords do not match');
+                hideSuccess(successMsg);
+                return false;
+            } else {
+                showSuccess(confirmPassword, successMsg);
+                hideError(errorMsg);
+                return true;
+            }
+        }
+
+        // Helper functions
+        function showError(input, errorElement, message) {
+            input.classList.add('error');
+            input.classList.remove('success');
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function hideError(errorElement) {
+            errorElement.classList.remove('show');
+        }
+
+        function showSuccess(input, successElement) {
+            input.classList.add('success');
+            input.classList.remove('error');
+            successElement.classList.add('show');
+        }
+
+        function hideSuccess(successElement) {
+            successElement.classList.remove('show');
+        }
+
+        // Real-time validation
+        name.addEventListener('blur', validateName);
+        age.addEventListener('blur', validateAge);
+        address.addEventListener('blur', validateAddress);
+        username.addEventListener('blur', validateUsername);
+        email.addEventListener('blur', validateEmail);
+        phone.addEventListener('blur', validatePhone);
+        parentPhone.addEventListener('blur', validateParentPhone);
+        password.addEventListener('blur', validatePassword);
+        confirmPassword.addEventListener('blur', validateConfirmPassword);
+
+        // Allow only numbers in phone fields
+        phone.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        
+        parentPhone.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const isNameValid = validateName();
+            const isAgeValid = validateAge();
+            const isAddressValid = validateAddress();
+            const isUsernameValid = validateUsername();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isParentPhoneValid = validateParentPhone();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+
+            if (isNameValid && isAgeValid && isAddressValid && isUsernameValid && 
+                isEmailValid && isPhoneValid && isParentPhoneValid && 
+                isPasswordValid && isConfirmPasswordValid) {
+                
+                alert('🎉 Registration Successful!\n\n' +
+                      'Welcome ' + name.value + '!\n' +
+                      'Age: ' + age.value + '\n' +
+                      'Email: ' + email.value + '\n' +
+                      'Phone: ' + phone.value + '\n\n' +
+                      'Your account has been created successfully!');
+                
+                form.reset();
+                
+                const inputs = form.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    input.classList.remove('success', 'error');
+                });
+                
+                const messages = form.querySelectorAll('.error-message, .success-message');
+                messages.forEach(msg => {
+                    msg.classList.remove('show');
+                });
+            } else {
+                alert('❌ Please fix all errors before submitting the form.');
+            }
+        });
+    </script>
+</body>
+</html>
